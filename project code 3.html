@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Election Monitoring System</title>
+  <style>
+    body { font-family: Arial; background:#f2f2f2; margin:0; padding:0; }
+    .container { width: 90%; margin:auto; max-width:700px; }
+    .card {
+        background:#fff; padding:20px; margin-top:20px; border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align:center; }
+    input, select, textarea {
+        width:100%; padding:10px; margin:10px 0;
+        border-radius:5px; border:1px solid #ccc;
+    }
+    button {
+        background:#0066ff; color:white; padding:12px;
+        width:100%; border:none; border-radius:5px; cursor:pointer;
+    }
+    button:hover { background:#0047cc; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th,td { padding:10px; border:1px solid #ccc; }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <h2>Election Monitoring System</h2>
+
+    <select id="station">
+      <option value="">Select Polling Station</option>
+      <option>Station 1</option>
+      <option>Station 2</option>
+      <option>Station 3</option>
+    </select>
+
+    <input type="number" id="votes" placeholder="Enter Number of Votes">
+    <textarea id="issues" placeholder="Report Issues (optional)"></textarea>
+
+    <button onclick="submitReport()">Submit Report</button>
+  </div>
+
+  <div class="card">
+    <h2>Submitted Reports</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Station</th>
+          <th>Votes</th>
+          <th>Issues</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  function submitReport() {
+    let station = document.getElementById("station").value;
+    let votes = document.getElementById("votes").value;
+    let issues = document.getElementById("issues").value;
+
+    if (!station || !votes) {
+      alert("Please fill in required fields");
+      return;
+    }
+
+    let table = document.getElementById("reportTable");
+
+    let row = `
+      <tr>
+        <td>${station}</td>
+        <td>${votes}</td>
+        <td>${issues || "None"}</td>
+      </tr>
+    `;
+
+    table.innerHTML += row;
+
+    // Clear fields
+    document.getElementById("station").value = "";
+    document.getElementById("votes").value = "";
+    document.getElementById("issues").value = "";
+  }
+</script>
+
+</body>
+</html>
